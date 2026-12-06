@@ -1,7 +1,7 @@
 services:
   nginx:
     image: nginx:latest
-    container_name: server_web
+    container_name: server_web_nginx
     restart: always
     ports:
       - '8080:80'
