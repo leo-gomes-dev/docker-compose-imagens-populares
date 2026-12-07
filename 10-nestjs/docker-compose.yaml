@@ -1,1 +1,10 @@
 
+services:
+  nestjs:
+    build:
+      context: ./nest
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    
