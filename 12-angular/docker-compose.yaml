@@ -1,1 +1,11 @@
-
+services:
+  angular:
+    build: .
+    container_name: angular
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - '4200:4200'
+    volumes:
+      - ./src:/app
+    command: sh -c "if [ ! -f package.json ]; then tail -f /dev/null; else [ -d node_modules ] || npm install; npx ng serve --host 0.0.0.0 --poll 2000; fi"
