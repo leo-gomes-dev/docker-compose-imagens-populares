@@ -2,7 +2,7 @@ services:
   apache:
     image: httpd:latest
     container_name: server_web_apache
-    restart: always
+    restart: unless-stopped
     ports:
       - 8080:80
     volumes:

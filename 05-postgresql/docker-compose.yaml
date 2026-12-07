@@ -2,7 +2,7 @@ services:
   postgresql:
     image: postgres:latest
     container_name: postgresql
-    restart: always
+    restart: unless-stopped
     ports:
       - '5432:5432'
     environment:
@@ -21,7 +21,7 @@ services:
   adminer:
     image: adminer:latest
     container_name: adminer
-    restart: always
+    restart: unless-stopped
     profiles: ['admin']
     ports:
       - '8080:8080'
